@@ -1,7 +1,6 @@
 import path from 'node:path';
 import { Duration, RemovalPolicy, Stack, StackProps, Tags } from 'aws-cdk-lib';
 import * as budgets from 'aws-cdk-lib/aws-budgets';
-import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
 import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
@@ -110,14 +109,6 @@ export class SharedStack extends Stack {
         roleArn: invokeRole.roleArn,
         retryPolicy: { maximumRetryAttempts: 2, maximumEventAgeInSeconds: 3600 },
       },
-    });
-
-    new cloudwatch.Alarm(this, 'CollectorErrors', {
-      alarmName: 'aji-collector-errors-dev',
-      metric: collector.metricErrors({ period: Duration.minutes(5) }),
-      threshold: 1,
-      evaluationPeriods: 1,
-      treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
     });
 
     if (props.budgetEmail) {
