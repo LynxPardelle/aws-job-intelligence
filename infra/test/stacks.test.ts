@@ -52,7 +52,7 @@ test('shared stack schedules collection at 08:00 Mexico City but leaves it disab
     }],
   });
   template.hasResourceProperties('AWS::Logs::LogGroup', { RetentionInDays: 7 });
-  template.resourceCountIs('AWS::CloudWatch::Alarm', 1);
+  template.resourceCountIs('AWS::CloudWatch::Alarm', 0);
   template.resourceCountIs('AWS::Budgets::Budget', 1);
   const budgets = Object.values(template.findResources('AWS::Budgets::Budget')) as Array<{
     Properties: { Budget: { CostFilters?: unknown }; NotificationsWithSubscribers: Array<{
@@ -98,7 +98,7 @@ test('candidate resources are private, encrypted and isolated by identity', () =
       } },
     });
     template.hasResourceProperties('AWS::Logs::LogGroup', { RetentionInDays: 7 });
-    template.resourceCountIs('AWS::CloudWatch::Alarm', 1);
+    template.resourceCountIs('AWS::CloudWatch::Alarm', 0);
     template.hasOutput('CandidateRoleArn', {});
     template.hasOutput('ArtifactsBucketName', {});
     const rendered = JSON.stringify(template.toJSON());

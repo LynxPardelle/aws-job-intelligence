@@ -1,6 +1,5 @@
 import path from 'node:path';
 import { CfnOutput, Duration, RemovalPolicy, Stack, StackProps, Tags } from 'aws-cdk-lib';
-import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
 import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
@@ -134,13 +133,6 @@ export class CandidateStack extends Stack {
         roleArn: invokeRole.roleArn,
         retryPolicy: { maximumRetryAttempts: 2, maximumEventAgeInSeconds: 1800 },
       },
-    });
-    new cloudwatch.Alarm(this, 'PublisherErrors', {
-      alarmName: `aji-${props.candidateId}-publisher-errors-dev`,
-      metric: publisher.metricErrors({ period: Duration.minutes(5) }),
-      threshold: 1,
-      evaluationPeriods: 1,
-      treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
     });
     new CfnOutput(this, 'CandidateRoleArn', { value: role.roleArn });
     new CfnOutput(this, 'ArtifactsBucketName', { value: bucket.bucketName });
